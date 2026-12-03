@@ -1,6 +1,8 @@
 # Rules
 
-##### This should stay DEVO's functioning version of the PedroPathing JDK. Please don't commit to main before testing your code and talking to Chris, as it should stay functional at all times. PLEASE don'tedit any files anywhere other than in TeamCode/src/main/java/org/firstinspires/ftc/teamcode.
+##### This should stay DEVO's functioning version of the PedroPathing JDK. Please don't commit to main before testing your code and talking to Chris, as it should stay functional at all times. 
+
+##### PLEASE don't edit any files anywhere other than in TeamCode/src/main/java/org/firstinspires/ftc/teamcode.
 
 # Our Code
 
