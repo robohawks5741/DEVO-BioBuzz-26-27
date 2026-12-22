@@ -7,6 +7,8 @@ import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.qualcomm.robotcore.hardware.CRServo;
 import com.qualcomm.robotcore.hardware.DcMotor;
+import com.pedropathing.drivetrain.DrivePowers;
+import com.pedropathing.follower.ManualDrive;
 
 import org.firstinspires.ftc.teamcode.pedro.Constants;
 
@@ -41,21 +43,27 @@ public class Pedro_DriveMode extends OpMode {
         intake_servo_l = hardwareMap.get(CRServo.class, "intake_servo_l");
         intake_servo_r = hardwareMap.get(CRServo.class, "intake_servo_r");
 
+
+        
         if (gamepad1.right_bumper) {
-            ManualDrive.driveOrHold(
-                    follower,
+            DrivePowers powers = ManualDrive.fieldCentric(
                     gamepad1.left_stick_y,
                     gamepad1.left_stick_x,
-                    -gamepad1.right_stick_x
+                    -gamepad1.right_stick_x,
+                    follower.pose().heading()
             );
         } else {
-            ManualDrive.driveOrHold(
-                    follower,
+            DrivePowers powers = ManualDrive.fieldCentric(
                     -gamepad1.left_stick_y,
                     -gamepad1.left_stick_x,
-                    -gamepad1.right_stick_x
+                    -gamepad1.right_stick_x,
+                    follower.pose().heading()
             );
         }
+
+        follower.manual(powers);
+        follower.update();
+        
         double shoot;
 
         if (gamepad1.a) {
